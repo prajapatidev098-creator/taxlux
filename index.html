@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaxLus Legal Services - Professional Tax & Legal Consultancy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2d5a;
+    --orange: #e85d20;
+    --gold: #f5a623;
+    --light: #f4f7fc;
+    --white: #ffffff;
+    --text: #2c3e50;
+    --muted: #6b7c93;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--white);
+    box-shadow: 0 2px 20px rgba(26,45,90,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+
+  .top-bar span { margin: 0 16px; }
+  .top-bar a { color: var(--gold); text-decoration: none; }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 6%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--navy), #2d4a8a);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .logo-icon::after {
+    content: '⚖';
+    font-size: 20px;
+    color: var(--gold);
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-text .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .logo-text .brand span.tax { color: var(--navy); }
+  .logo-text .brand span.lus { color: var(--orange); }
+
+  .logo-text .tagline {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--navy);
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--orange);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--orange); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .btn-contact {
+    background: var(--orange);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-contact:hover {
+    background: #c94e15;
+    transform: translateY(-1px);
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #243970 60%, #1e3a7a 100%);
+    color: white;
+    padding: 80px 6% 90px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: rgba(248,166,35,0.08);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(232,93,32,0.08);
+  }
+
+  .hero-inner {
+    max-width: 680px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,166,35,0.2);
+    border: 1px solid rgba(245,166,35,0.4);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .hero p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    margin-bottom: 34px;
+    max-width: 520px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover { background: #c94e15; transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    flex-wrap: wrap;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .stat-item .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--orange);
+    color: white;
+    text-align: center;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+  }
+
+  .trust-bar span { margin: 0 20px; opacity: 0.9; }
+  .trust-bar span::before { content: '✓ '; }
+
+  /* SERVICES */
+  .section {
+    padding: 70px 6%;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-header .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--orange);
+    margin-bottom: 10px;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .divider {
+    width: 50px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+    border-radius: 2px;
+    margin: 16px auto 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px 22px;
+    text-align: center;
+    border: 1px solid rgba(26,45,90,0.07);
+    box-shadow: 0 4px 16px rgba(26,45,90,0.05);
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(26,45,90,0.12);
+    border-color: rgba(232,93,32,0.15);
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 62px;
+    height: 62px;
+    background: linear-gradient(135deg, rgba(26,45,90,0.07), rgba(26,45,90,0.12));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 26px;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, rgba(232,93,32,0.1), rgba(245,166,35,0.15));
+  }
+
+  .service-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+
+  /* WHY US */
+  .why-us {
+    background: var(--navy);
+    color: white;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .why-card {
+    text-align: center;
+    padding: 24px 16px;
+  }
+
+  .why-card .icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+
+  .why-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+
+  .why-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--white);
+    padding: 70px 6%;
+  }
+
+  .contact-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .contact-info p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .contact-detail .ic {
+    width: 42px;
+    height: 42px;
+    background: rgba(232,93,32,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-detail .info strong {
+    display: block;
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+
+  .contact-detail .info span {
+    color: var(--text);
+    font-size: 15px;
+  }
+
+  .contact-form {
+    background: var(--light);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid rgba(26,45,90,0.07);
+  }
+
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 22px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid rgba(26,45,90,0.12);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: white;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--orange);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--orange);
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 6px;
+  }
+
+  .btn-submit:hover { background: #c94e15; }
+
+  /* FOOTER */
+  footer {
+    background: #111c38;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  footer span { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .trust-bar span { display: block; margin: 4px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>📍 Shivpuri, Kakadeo, Kanpur</span>
+  <span>📞 <a href="tel:8840929551">8840929551</a></span>
+  <span>✉️ <a href="mailto:prajapatidev098@gmail.com">prajapatidev098@gmail.com</a></span>
+</div>
+
+<!-- NAVIGATION -->
+<header>
+  <nav>
+    <div class="logo">
+      <div class="logo-icon"></div>
+      <div class="logo-text">
+        <div class="brand"><span class="tax">Tax</span><span class="lus">Lus</span></div>
+        <div class="tagline">Legal Services</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:8840929551" class="btn-contact">📞 Call Now</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-badge">⭐ Professional Tax & Legal Consultancy</div>
+    <h1>Complete Tax & Legal<br>Solutions Under <em>One Roof</em></h1>
+    <p>Fast, trusted, and affordable tax & legal services in Kanpur. From GST registration to trademark protection — we handle it all with expertise and care.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">📋 Get Free Consultation</a>
+      <a href="#services" class="btn-outline">Our Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="num">500+</div><div class="label">Happy Clients</div></div>
+      <div class="stat-item"><div class="num">12+</div><div class="label">Services</div></div>
+      <div class="stat-item"><div class="num">100%</div><div class="label">Trusted Work</div></div>
+      <div class="stat-item"><div class="num">Fast</div><div class="label">Turnaround</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span>Fast Service</span>
+  <span>Trusted Work</span>
+  <span>Affordable Charges</span>
+  <span>Expert Team</span>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services" style="background: var(--light);">
+  <div class="section-header">
+    <div class="eyebrow">What We Offer</div>
+    <h2>Our Services</h2>
+    <div class="divider"></div>
+    <p>Comprehensive tax and legal solutions tailored to your needs</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>GST Registration & Return Filing</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧾</div>
+      <h3>Income Tax Return (ITR)</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <h3>FSSAI Registration & License</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">™️</div>
+      <h3>Trademark Registration</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏥</div>
+      <h3>ESI & PF Registration</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🤝</div>
+      <h3>Partnership Deed</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>HUF Deed</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👷</div>
+      <h3>Labour Registration</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>IEC Registration</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✅</div>
+      <h3>ISO Certification</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪪</div>
+      <h3>PAN & TAN</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✍️</div>
+      <h3>Digital Signature (DSC)</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏛️</div>
+      <h3>GeM Registration</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Accounting Services</h3>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💼</div>
+      <h3>TDS Filing & Return</h3>
+    </div>
+    <div class="service-card" style="background: linear-gradient(135deg, var(--navy), #2d4a8a); color: white; border: none;">
+      <div class="service-icon" style="background: rgba(255,255,255,0.15);">➕</div>
+      <h3 style="color: white;">& Many More Services</h3>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-us" id="why-us">
+  <div class="section-header">
+    <div class="eyebrow" style="color: var(--gold);">Why Choose Us</div>
+    <h2 style="color: white;">The TaxLus Advantage</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="icon">⚡</div>
+      <h3>Fast Service</h3>
+      <p>Quick processing and timely delivery of all your documents and registrations</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">🛡️</div>
+      <h3>Trusted Work</h3>
+      <p>Reliable, accurate, and legally compliant work you can count on every time</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">💰</div>
+      <h3>Affordable Charges</h3>
+      <p>Professional quality services at prices that work for individuals and businesses</p>
+    </div>
+    <div class="why-card">
+      <div class="icon">👨‍💼</div>
+      <h3>Expert Team</h3>
+      <p>Experienced professionals with deep knowledge of tax and legal matters</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Contact Us Today</h2>
+    <div class="divider"></div>
+    <p>Reach out for a free consultation — we're here to help!</p>
+  </div>
+
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h2>Let's Solve Your Tax & Legal Needs</h2>
+      <p>Visit us or call anytime during business hours. We offer hassle-free services with complete guidance from start to finish.</p>
+
+      <div class="contact-detail">
+        <div class="ic">📍</div>
+        <div class="info">
+          <strong>Location</strong>
+          <span>Shivpuri, Kakadeo, Kanpur</span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="ic">📞</div>
+        <div class="info">
+          <strong>Phone</strong>
+          <span><a href="tel:8840929551" style="color: var(--orange); text-decoration: none; font-weight: 700;">8840929551</a></span>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="ic">✉️</div>
+        <div class="info">
+          <strong>Email</strong>
+          <span><a href="mailto:prajapatidev098@gmail.com" style="color: var(--orange); text-decoration: none;">prajapatidev098@gmail.com</a></span>
+        </div>
+      </div>
+
+      <a href="tel:8840929551" class="btn-primary" style="margin-top: 10px; display: inline-flex;">
+        📞 Call for Free Consultation
+      </a>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter your phone number">
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>GST Registration & Return Filing</option>
+          <option>Income Tax Return (ITR)</option>
+          <option>FSSAI Registration & License</option>
+          <option>Trademark Registration</option>
+          <option>ESI & PF Registration</option>
+          <option>Partnership Deed</option>
+          <option>HUF Deed</option>
+          <option>Labour Registration</option>
+          <option>IEC Registration</option>
+          <option>ISO Certification</option>
+          <option>PAN & TAN</option>
+          <option>Digital Signature (DSC)</option>
+          <option>GeM Registration</option>
+          <option>Accounting Services</option>
+          <option>TDS Filing & Return</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your requirement..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="alert('Thank you! We will contact you shortly. 📞')">
+        Send Message →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>TaxLus Legal Services</span> | Professional Tax & Legal Consultancy | Shivpuri, Kakadeo, Kanpur</p>
+  <p style="margin-top: 6px;">📞 8840929551 | ✉️ prajapatidev098@gmail.com</p>
+</footer>
+
+</body>
+</html>
